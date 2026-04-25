@@ -1,14 +1,3 @@
-export interface UsuarioDto {
-  id: number;
-  username: string;
-  name: string;
-  email: string;
-  avatarUrl: string;
-  role: string;
-  location: string;
-  repoIds: number[];
-}
-
 const ROLE_LABELS: Record<string, string> = {
   admin: 'Administrador',
   designer: 'Diseniador',
@@ -26,19 +15,6 @@ export class Usuario {
     public readonly location: string,
     public readonly repoIds: number[],
   ) {}
-
-  static fromDto(dto: UsuarioDto): Usuario {
-    return new Usuario(
-      dto.id,
-      dto.username,
-      dto.name,
-      dto.email,
-      dto.avatarUrl,
-      dto.role,
-      dto.location,
-      Array.isArray(dto.repoIds) ? [...dto.repoIds] : [],
-    );
-  }
 
   get initials(): string {
     return this.name

@@ -7,29 +7,39 @@
     </p>
   </header>
 
-  <section class="repositories-toolbar surface-card" *ngIf="!isLoading && !errorMessage">
-    <div class="repositories-toolbar__summary">
-      <span class="chip chip--outline">{{ repositories.length }} repos</span>
-      <span class="chip chip--outline">{{ totalStars }} total stars</span>
-      <span class="chip chip--outline" *ngIf="highlightedRepository as highlighted">
-        Top repo: {{ highlighted.name }}
-      </span>
-    </div>
-  </section>
-
-  <section *ngIf="!isLoading && !errorMessage; else repositoriesState">
-    <app-repository-list [repositories]="sortedRepositories" [ownersById]="ownersById"></app-repository-list>
-  </section>
-
-  <ng-template #repositoriesState>
-    <section class="state-card" *ngIf="isLoading">
-      <h3>Cargando repositorios</h3>
-      <p>Estamos preparando las tarjetas y su navegacion por rutas.</p>
+  <ng-container *ngIf="vm$ | async as vm">
+    <section class="repositories-toolbar surface-card" *ngIf="vm.status === 'success'">
+      <div class="repositories-toolbar__summary">
+        <span class="chip chip--outline">{{ vm.repositories.length }} repos</span>
+        <span class="chip chip--outline">{{ vm.totalStars }} total stars</span>
+        <span class="chip chip--outline" *ngIf="vm.highlightedRepository as highlighted">
+          Top repo: {{ highlighted.name }}
+        </span>
+      </div>
     </section>
 
-    <section class="state-card state-card--error" *ngIf="!isLoading && errorMessage">
-      <h3>No pudimos mostrar los repositorios</h3>
-      <p>{{ errorMessage }}</p>
+    <section *ngIf="vm.status === 'success'; else repositoriesState">
+      <app-repository-list
+        [repositories]="vm.repositories"
+        [ownersById]="vm.ownersById"
+      ></app-repository-list>
     </section>
-  </ng-template>
+
+    <ng-template #repositoriesState>
+      <section class="state-card" *ngIf="vm.status === 'loading'">
+        <h3>Cargando repositorios</h3>
+        <p>Estamos preparando las tarjetas y su navegacion por rutas.</p>
+      </section>
+
+      <section class="state-card state-card--error" *ngIf="vm.status === 'error'">
+        <h3>No pudimos mostrar los repositorios</h3>
+        <p>{{ vm.errorMessage }}</p>
+      </section>
+
+      <section class="empty-state" *ngIf="vm.status === 'empty'">
+        <h3>Sin repositorios disponibles</h3>
+        <p class="empty-copy">No hay repositorios para mostrar en este momento.</p>
+      </section>
+    </ng-template>
+  </ng-container>
 </section>

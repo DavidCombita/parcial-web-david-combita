@@ -3,131 +3,143 @@
     Back to Repositories
   </a>
 
-  <ng-container *ngIf="!isLoading && !errorMessage && repository; else detailState">
-    <header class="page-intro">
-      <span class="section-label">Detalle por URL</span>
-      <h1 class="mono">{{ repository.name }}</h1>
-      <p>{{ repository.description }}</p>
-      <div class="repository-detail-page__chips">
-        <span class="chip chip--outline">#{{ repository.id }}</span>
-        <span class="chip chip--outline">★ {{ repository.stars }}</span>
-        <span class="chip chip--outline">⑂ {{ forksCount(repository) }}</span>
-        <span class="chip chip--outline">{{ updatedLabel(repository.createdAt) }}</span>
-      </div>
-    </header>
-
-    <section class="layout-two-column">
-      <aside class="repository-detail-page__sidebar">
-        <article class="surface-card repository-spec-card">
-          <span class="section-label">Ficha tecnica</span>
-          <div class="repository-spec-card__items">
-            <div>
-              <span class="section-label">Lenguaje</span>
-              <strong class="repository-spec-card__language">
-                <span
-                  class="repository-spec-card__dot"
-                  [style.backgroundColor]="languageTone(repository.language)"
-                ></span>
-                {{ repository.language }}
-              </strong>
-            </div>
-            <div>
-              <span class="section-label">Owner ID</span>
-              <strong>{{ repository.ownerId }}</strong>
-            </div>
-            <div>
-              <span class="section-label">Fecha completa</span>
-              <strong>{{ repository.createdAt | date: 'fullDate' }}</strong>
-            </div>
+  <ng-container *ngIf="vm$ | async as vm">
+    <ng-container *ngIf="vm.status === 'success'; else detailState">
+      <ng-container *ngIf="vm.repository as repository">
+        <header class="page-intro">
+          <span class="section-label">Detalle por URL</span>
+          <h1 class="mono">{{ repository.name }}</h1>
+          <p>{{ repository.description }}</p>
+          <div class="repository-detail-page__chips">
+            <span class="chip chip--outline">#{{ repository.id }}</span>
+            <span class="chip chip--outline">★ {{ repository.stars }}</span>
+            <span class="chip chip--outline">⑂ {{ forksCount(repository) }}</span>
+            <span class="chip chip--outline">{{ updatedLabel(repository.createdAt) }}</span>
           </div>
-        </article>
+        </header>
 
-        <article class="surface-card repository-owner-card" *ngIf="owner; else noOwner">
-          <span class="section-label">Propietario</span>
-          <div class="repository-owner-card__content">
-            <img [src]="owner.avatarUrl" [alt]="'Avatar de ' + owner.name" loading="lazy" />
-            <div>
-              <h3>{{ owner.name }}</h3>
-              <p class="mono">@{{ owner.username }}</p>
-              <p>{{ owner.roleLabel }}</p>
-              <span class="chip chip--outline">{{ owner.location }}</span>
-            </div>
-          </div>
-        </article>
+        <section class="layout-two-column">
+          <aside class="repository-detail-page__sidebar">
+            <article class="surface-card repository-spec-card">
+              <span class="section-label">Ficha tecnica</span>
+              <div class="repository-spec-card__items">
+                <div>
+                  <span class="section-label">Lenguaje</span>
+                  <strong class="repository-spec-card__language">
+                    <span
+                      class="repository-spec-card__dot"
+                      [style.backgroundColor]="languageTone(repository.language)"
+                    ></span>
+                    {{ repository.language }}
+                  </strong>
+                </div>
+                <div>
+                  <span class="section-label">Owner ID</span>
+                  <strong>{{ repository.ownerId }}</strong>
+                </div>
+                <div>
+                  <span class="section-label">Fecha completa</span>
+                  <strong>{{ repository.createdAt | date: 'fullDate' }}</strong>
+                </div>
+              </div>
+            </article>
 
-        <ng-template #noOwner>
+            <article
+              class="surface-card repository-owner-card"
+              *ngIf="vm.owner as owner; else noOwner"
+            >
+              <span class="section-label">Propietario</span>
+              <div class="repository-owner-card__content">
+                <img [src]="owner.avatarUrl" [alt]="'Avatar de ' + owner.name" loading="lazy" />
+                <div>
+                  <h3>{{ owner.name }}</h3>
+                  <p class="mono">@{{ owner.username }}</p>
+                  <p>{{ owner.roleLabel }}</p>
+                  <span class="chip chip--outline">{{ owner.location }}</span>
+                </div>
+              </div>
+            </article>
+
+            <ng-template #noOwner>
+              <div class="empty-state">
+                <h3>Owner no disponible</h3>
+                <p class="empty-copy">No encontramos informacion del usuario propietario.</p>
+              </div>
+            </ng-template>
+          </aside>
+
+          <section class="repository-detail-page__content">
+            <article class="surface-card repository-main-card">
+              <div class="repository-main-card__head">
+                <div>
+                  <span class="section-label">Resumen</span>
+                  <h3>Repository Overview</h3>
+                </div>
+              </div>
+
+              <p>
+                Este repositorio conserva la misma linea visual del explorador de usuarios, pero su
+                detalle se entrega mediante una ruta dedicada para cumplir el requerimiento de
+                navegacion del parcial.
+              </p>
+            </article>
+
+            <article class="surface-card repository-related-card">
+              <div class="repository-related-card__head">
+                <div>
+                  <span class="section-label">Relacionados</span>
+                  <h3>Otros repositorios del mismo owner</h3>
+                </div>
+              </div>
+
+              <div
+                class="repository-related-card__list"
+                *ngIf="vm.siblingRepositories.length; else emptyRelated"
+              >
+                <a
+                  *ngFor="let sibling of vm.siblingRepositories; trackBy: trackByRepositoryId"
+                  [routerLink]="['/repositorios', sibling.id]"
+                  class="repository-related-card__item"
+                >
+                  <div>
+                    <strong class="mono">{{ sibling.name }}</strong>
+                    <p>{{ sibling.description }}</p>
+                  </div>
+
+                  <div class="repository-related-card__meta">
+                    <span class="chip">{{ sibling.language }}</span>
+                    <span>★ {{ sibling.stars }}</span>
+                  </div>
+                </a>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <ng-template #emptyRelated>
           <div class="empty-state">
-            <h3>Owner no disponible</h3>
-            <p class="empty-copy">No encontramos informacion del usuario propietario.</p>
+            <h3>Sin repositorios relacionados</h3>
+            <p class="empty-copy">Este owner no tiene mas repositorios asociados en la fuente.</p>
           </div>
         </ng-template>
-      </aside>
+      </ng-container>
+    </ng-container>
 
-      <section class="repository-detail-page__content">
-        <article class="surface-card repository-main-card">
-          <div class="repository-main-card__head">
-            <div>
-              <span class="section-label">Resumen</span>
-              <h3>Repository Overview</h3>
-            </div>
-          </div>
-
-          <p>
-            Este repositorio conserva la misma linea visual del explorador de usuarios, pero su
-            detalle se entrega mediante una ruta dedicada para cumplir el requerimiento de
-            navegacion del parcial.
-          </p>
-        </article>
-
-        <article class="surface-card repository-related-card">
-          <div class="repository-related-card__head">
-            <div>
-              <span class="section-label">Relacionados</span>
-              <h3>Otros repositorios del mismo owner</h3>
-            </div>
-          </div>
-
-          <div
-            class="repository-related-card__list"
-            *ngIf="siblingRepositories.length; else emptyRelated"
-          >
-            <a
-              *ngFor="let sibling of siblingRepositories; trackBy: trackByRepositoryId"
-              [routerLink]="['/repositorios', sibling.id]"
-              class="repository-related-card__item"
-            >
-              <div>
-                <strong class="mono">{{ sibling.name }}</strong>
-                <p>{{ sibling.description }}</p>
-              </div>
-
-              <div class="repository-related-card__meta">
-                <span class="chip">{{ sibling.language }}</span>
-                <span>★ {{ sibling.stars }}</span>
-              </div>
-            </a>
-          </div>
-        </article>
+    <ng-template #detailState>
+      <section class="state-card" *ngIf="vm.status === 'loading'">
+        <h3>Cargando detalle</h3>
+        <p>Estamos consultando la ruta y armando la ficha del repositorio.</p>
       </section>
-    </section>
 
-    <ng-template #emptyRelated>
-      <div class="empty-state">
-        <h3>Sin repositorios relacionados</h3>
-        <p class="empty-copy">Este owner no tiene mas repositorios asociados en la fuente.</p>
-      </div>
+      <section class="state-card state-card--error" *ngIf="vm.status === 'error'">
+        <h3>Repositorio no disponible</h3>
+        <p>{{ vm.errorMessage }}</p>
+      </section>
+
+      <section class="empty-state" *ngIf="vm.status === 'empty'">
+        <h3>Repositorio no disponible</h3>
+        <p class="empty-copy">No hay informacion para mostrar en este momento.</p>
+      </section>
     </ng-template>
   </ng-container>
-
-  <ng-template #detailState>
-    <section class="state-card" *ngIf="isLoading">
-      <h3>Cargando detalle</h3>
-      <p>Estamos consultando la ruta y armando la ficha del repositorio.</p>
-    </section>
-
-    <section class="state-card state-card--error" *ngIf="!isLoading && errorMessage">
-      <h3>Repositorio no disponible</h3>
-      <p>{{ errorMessage }}</p>
-    </section>
-  </ng-template>
 </section>

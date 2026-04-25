@@ -1,4 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { getLanguageTone } from '../../../shared/utils/language-tone.util';
+import { formatRelativeDate } from '../../../shared/utils/relative-date.util';
+import { calculateRepositoryForks } from '../../../shared/utils/repository-metrics.util';
 import { Repositorio } from '../../models/repositorio';
 
 @Component({
@@ -21,47 +24,14 @@ export class RepositoryList {
   }
 
   forksCount(repository: Repositorio): number {
-    return Math.max(4, Math.round(repository.stars * 0.28));
+    return calculateRepositoryForks(repository.stars);
   }
 
   updatedLabel(repository: Repositorio): string {
-    const today = new Date();
-    const diff = Math.max(
-      1,
-      Math.floor((today.getTime() - repository.createdAt.getTime()) / (1000 * 60 * 60 * 24)),
-    );
-
-    if (diff === 1) {
-      return 'Updated 1 day ago';
-    }
-
-    if (diff < 30) {
-      return `Updated ${diff} days ago`;
-    }
-
-    const months = Math.max(1, Math.floor(diff / 30));
-    return `Updated ${months} month${months > 1 ? 's' : ''} ago`;
+    return formatRelativeDate(repository.createdAt);
   }
 
   languageTone(language: string): string {
-    const toneByLanguage: Record<string, string> = {
-      TypeScript: '#2563eb',
-      JavaScript: '#f59e0b',
-      Python: '#16a34a',
-      Go: '#0891b2',
-      Rust: '#ea580c',
-      Java: '#0f766e',
-      Kotlin: '#7c3aed',
-      Swift: '#ec4899',
-      HTML: '#dc2626',
-      CSS: '#2563eb',
-      YAML: '#64748b',
-      Shell: '#475569',
-      Ruby: '#be123c',
-      'C++': '#1d4ed8',
-      'C#': '#9333ea',
-    };
-
-    return toneByLanguage[language] ?? '#475569';
+    return getLanguageTone(language);
   }
 }

@@ -1,0 +1,105 @@
+.repository-detail-page__back {
+  width: fit-content;
+}
+
+.repository-detail-page__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.repository-detail-page__sidebar,
+.repository-detail-page__content {
+  display: grid;
+  gap: 24px;
+}
+
+.repository-spec-card,
+.repository-owner-card,
+.repository-main-card,
+.repository-related-card {
+  padding: 24px;
+}
+
+.repository-spec-card__items {
+  margin-top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.repository-spec-card__items strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.repository-spec-card__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.repository-owner-card__content {
+  margin-top: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.repository-owner-card__content img {
+  width: 80px;
+  height: 80px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+.repository-owner-card__content h3 {
+  margin-bottom: 6px;
+}
+
+.repository-owner-card__content p {
+  margin-bottom: 6px;
+}
+
+.repository-main-card__head,
+.repository-related-card__head {
+  margin-bottom: 16px;
+}
+
+.repository-related-card__list {
+  display: grid;
+  gap: 16px;
+}
+
+.repository-related-card__item {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--surface-muted);
+  text-decoration: none;
+}
+
+.repository-related-card__item strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.repository-related-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .repository-owner-card__content,
+  .repository-related-card__item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

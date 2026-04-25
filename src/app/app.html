@@ -1,0 +1,37 @@
+<div class="app-shell">
+  <header class="app-topbar">
+    <div class="app-topbar__inner">
+      <div class="app-brand">
+        <span class="app-brand__name">{{ title }}</span>
+        <nav class="app-nav" aria-label="Navegacion principal">
+          <a
+            *ngFor="let item of navItems"
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: item.exact }"
+          >
+            {{ item.label }}
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer__inner">
+      <div>
+        <strong>{{ title }}</strong>
+        <p>UI basada en Stitch y datos cargados por HTTP con fallback mock local.</p>
+      </div>
+
+      <div class="app-footer__links">
+        <span>Angular Parcial</span>
+        <span>{{ currentYear }}</span>
+      </div>
+    </div>
+  </footer>
+</div>

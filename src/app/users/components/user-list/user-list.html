@@ -1,0 +1,29 @@
+<div class="user-grid" *ngIf="users.length; else emptyState">
+  <article *ngFor="let user of users; trackBy: trackByUserId" class="user-card surface-card">
+    <button class="user-card__button" type="button" (click)="selectUser(user)">
+      <div class="user-card__head">
+        <img [src]="user.avatarUrl" [alt]="'Avatar de ' + user.name" loading="lazy" />
+        <span class="chip chip--outline user-card__badge">{{ badgeLabel(user) }}</span>
+      </div>
+
+      <div class="user-card__body">
+        <h2>{{ user.name }}</h2>
+        <p class="mono user-card__handle">@{{ user.username }}</p>
+        <p class="user-card__summary">{{ summary(user) }}</p>
+      </div>
+
+      <div class="user-card__chips">
+        <span class="chip" *ngFor="let language of languages(user)">{{ language }}</span>
+      </div>
+
+      <span class="button-primary user-card__cta">View Profile</span>
+    </button>
+  </article>
+</div>
+
+<ng-template #emptyState>
+  <div class="empty-state">
+    <h3>Sin usuarios disponibles</h3>
+    <p class="empty-copy">No hay perfiles para mostrar en este momento.</p>
+  </div>
+</ng-template>

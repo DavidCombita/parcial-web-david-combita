@@ -1,0 +1,61 @@
+.repository-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.repository-row {
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.repository-row:hover {
+  border-color: var(--border-color-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.repository-row__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.repository-row__head h3 {
+  margin-top: 6px;
+  color: var(--primary);
+}
+
+.repository-row__head p {
+  margin-top: 8px;
+}
+
+.repository-row__numbers,
+.repository-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.repository-row__language {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.repository-row__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+@media (max-width: 760px) {
+  .repository-row__head {
+    flex-direction: column;
+  }
+}

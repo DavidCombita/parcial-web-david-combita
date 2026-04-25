@@ -1,0 +1,89 @@
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.user-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.user-card:hover {
+  border-color: var(--border-color-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.user-card__button {
+  width: 100%;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.user-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-card__head img {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+.user-card__badge {
+  white-space: nowrap;
+}
+
+.user-card__body {
+  display: grid;
+  gap: 6px;
+}
+
+.user-card__body h2 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.user-card__handle {
+  color: var(--secondary);
+  font-size: 0.82rem;
+}
+
+.user-card__summary {
+  min-height: 64px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.user-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.user-card__cta {
+  width: 100%;
+}
+
+@media (max-width: 1040px) {
+  .user-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .user-grid {
+    grid-template-columns: 1fr;
+  }
+}

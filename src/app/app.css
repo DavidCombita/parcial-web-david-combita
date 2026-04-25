@@ -1,0 +1,140 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-topbar__inner,
+.app-main,
+.app-footer__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.app-topbar__inner {
+  min-height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.app-brand__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.app-nav a {
+  padding: 24px 0 20px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.app-nav a:hover,
+.app-nav a.is-active {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.app-main {
+  width: 100%;
+  padding: 48px 24px 64px;
+}
+
+.app-footer {
+  border-top: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.app-footer__inner {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.app-footer__inner strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.app-footer__inner p {
+  margin: 0;
+}
+
+.app-footer__links {
+  display: flex;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .app-topbar__inner {
+    flex-wrap: wrap;
+    padding: 12px 20px;
+  }
+
+  .app-brand {
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .app-main {
+    padding: 32px 20px 48px;
+  }
+
+  .app-footer__inner {
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-nav {
+    gap: 16px;
+  }
+}

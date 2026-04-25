@@ -1,0 +1,14 @@
+.repositories-toolbar {
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (max-width: 960px) {
+  .repositories-toolbar__summary {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,61 @@
+<section class="page-shell users-page">
+  <header class="page-intro">
+    <h1>Explore Developers</h1>
+    <p>
+      Descubre perfiles GitHub con una UI inspirada en Stitch. Selecciona un usuario para abrir su
+      detalle en la misma vista, sin cambiar la URL.
+    </p>
+  </header>
+
+  <section *ngIf="!isLoading && !errorMessage; else usersState">
+    <ng-container *ngIf="!selectedUser; else userDetailView">
+      <section class="users-page__summary surface-card">
+        <span class="chip chip--outline">{{ users.length }} perfiles</span>
+        <span class="chip chip--outline">{{ totalAssignedRepositories }} repos asignados</span>
+        <span class="chip chip--outline">{{ activeCities }} ciudades</span>
+        <span class="chip chip--outline">{{ administratorsCount }} administradores</span>
+      </section>
+
+      <app-user-list
+        [users]="visibleUsers"
+        [languagesByUserId]="userLanguagesById"
+        (userSelected)="onSelectUser($event)"
+      ></app-user-list>
+
+      <div class="users-page__actions" *ngIf="hasMoreUsers">
+        <button class="button-secondary" type="button" (click)="loadMoreUsers()">
+          Load More Users
+        </button>
+      </div>
+    </ng-container>
+  </section>
+
+  <ng-template #userDetailView>
+    <section class="users-page__detail">
+      <div class="users-page__detail-head">
+        <button class="button-ghost users-page__back" type="button" (click)="closeDetail()">
+          Volver a usuarios
+        </button>
+
+        <div *ngIf="selectedUser as user">
+          <span class="section-label">Perfil seleccionado</span>
+          <h2>{{ user.name }}</h2>
+        </div>
+      </div>
+
+      <app-user-detail [user]="selectedUser" [repositories]="selectedRepositories"></app-user-detail>
+    </section>
+  </ng-template>
+
+  <ng-template #usersState>
+    <section class="state-card" *ngIf="isLoading">
+      <h3>Cargando usuarios</h3>
+      <p>Estamos consultando el servicio HTTP y preparando el detalle maestro.</p>
+    </section>
+
+    <section class="state-card state-card--error" *ngIf="!isLoading && errorMessage">
+      <h3>No pudimos mostrar los usuarios</h3>
+      <p>{{ errorMessage }}</p>
+    </section>
+  </ng-template>
+</section>

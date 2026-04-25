@@ -1,0 +1,39 @@
+<div class="repository-stack" *ngIf="repositories.length; else emptyState">
+  <a
+    *ngFor="let repository of repositories; trackBy: trackByRepositoryId"
+    [routerLink]="['/repositorios', repository.id]"
+    class="repository-row surface-card"
+  >
+    <div class="repository-row__head">
+      <div>
+        <span class="section-label">#{{ repository.id }}</span>
+        <h3 class="mono">{{ repository.name }}</h3>
+        <p>{{ repository.description }}</p>
+      </div>
+
+      <div class="repository-row__numbers">
+        <span>★ {{ repository.stars }}</span>
+        <span>⑂ {{ forksCount(repository) }}</span>
+      </div>
+    </div>
+
+    <div class="repository-row__meta">
+      <span class="repository-row__language">
+        <span
+          class="repository-row__dot"
+          [style.backgroundColor]="languageTone(repository.language)"
+        ></span>
+        {{ repository.language }}
+      </span>
+      <span>{{ ownerName(repository.ownerId) }}</span>
+      <span>{{ updatedLabel(repository) }}</span>
+    </div>
+  </a>
+</div>
+
+<ng-template #emptyState>
+  <div class="empty-state">
+    <h3>Sin repositorios para mostrar</h3>
+    <p class="empty-copy">Prueba con otro termino o cambia el filtro de lenguaje.</p>
+  </div>
+</ng-template>

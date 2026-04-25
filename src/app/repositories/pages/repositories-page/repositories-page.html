@@ -1,0 +1,35 @@
+<section class="page-shell repositories-page">
+  <header class="page-intro">
+    <h1>Repository Index</h1>
+    <p>
+      Explora repositorios por lenguaje, propietario y popularidad. Cada elemento navega a un
+      detalle independiente por URL, tal como exige el parcial.
+    </p>
+  </header>
+
+  <section class="repositories-toolbar surface-card" *ngIf="!isLoading && !errorMessage">
+    <div class="repositories-toolbar__summary">
+      <span class="chip chip--outline">{{ repositories.length }} repos</span>
+      <span class="chip chip--outline">{{ totalStars }} total stars</span>
+      <span class="chip chip--outline" *ngIf="highlightedRepository as highlighted">
+        Top repo: {{ highlighted.name }}
+      </span>
+    </div>
+  </section>
+
+  <section *ngIf="!isLoading && !errorMessage; else repositoriesState">
+    <app-repository-list [repositories]="sortedRepositories" [ownersById]="ownersById"></app-repository-list>
+  </section>
+
+  <ng-template #repositoriesState>
+    <section class="state-card" *ngIf="isLoading">
+      <h3>Cargando repositorios</h3>
+      <p>Estamos preparando las tarjetas y su navegacion por rutas.</p>
+    </section>
+
+    <section class="state-card state-card--error" *ngIf="!isLoading && errorMessage">
+      <h3>No pudimos mostrar los repositorios</h3>
+      <p>{{ errorMessage }}</p>
+    </section>
+  </ng-template>
+</section>

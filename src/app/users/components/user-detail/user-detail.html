@@ -1,0 +1,116 @@
+<ng-container *ngIf="user; else emptyDetail">
+  <section class="layout-two-column">
+    <aside class="user-detail__sidebar">
+      <article class="surface-card user-profile-card">
+        <div class="user-profile-card__avatar">
+          <img [src]="user.avatarUrl" [alt]="'Avatar de ' + user.name" loading="lazy" />
+        </div>
+
+        <div class="user-profile-card__copy">
+          <h2>{{ user.name }}</h2>
+          <p class="mono user-profile-card__handle">@{{ user.username }}</p>
+          <p>{{ profileSummary }}</p>
+        </div>
+
+        <div class="user-profile-card__chips">
+          <span class="chip chip--outline">{{ user.location }}</span>
+          <a class="chip chip--outline" [href]="profileUrl" target="_blank" rel="noreferrer">
+            {{ user.username }}.github
+          </a>
+        </div>
+      </article>
+
+      <div class="user-stats-grid">
+        <article class="surface-card user-stat-card">
+          <strong>{{ followersCount }}</strong>
+          <span class="section-label">Followers</span>
+        </article>
+        <article class="surface-card user-stat-card">
+          <strong>{{ followingCount }}</strong>
+          <span class="section-label">Following</span>
+        </article>
+        <article class="surface-card user-stat-card user-stat-card--wide">
+          <strong>{{ publicRepositoriesCount }}</strong>
+          <span class="section-label">Public Repositories</span>
+        </article>
+      </div>
+
+      <article class="surface-card user-org-card">
+        <span class="section-label">Organizations</span>
+        <div class="user-org-card__badges">
+          <span
+            class="user-org-card__badge"
+            *ngFor="let badge of organizationBadges; let index = index"
+            [class.is-blue]="index === 1"
+            [class.is-orange]="index === 2"
+          >
+            {{ badge }}
+          </span>
+        </div>
+      </article>
+    </aside>
+
+    <div class="user-detail__content">
+      <div class="user-detail__tabs">
+        <button type="button" class="is-active">Recent Repositories</button>
+        <button type="button">Contributions</button>
+        <button type="button">Stars</button>
+      </div>
+
+      <section class="user-repo-list" *ngIf="repositories.length; else noRepositories">
+        <article
+          *ngFor="let repository of repositories; trackBy: trackByRepositoryId"
+          class="surface-card user-repo-card"
+        >
+          <div class="user-repo-card__head">
+            <h3>{{ repository.name }}</h3>
+
+            <div class="user-repo-card__numbers">
+              <span>★ {{ repository.stars }}</span>
+              <span>⑂ {{ forksCount(repository) }}</span>
+            </div>
+          </div>
+
+          <p>{{ repository.description }}</p>
+
+          <div class="user-repo-card__meta">
+            <span class="user-repo-card__language">
+              <span
+                class="user-repo-card__dot"
+                [style.backgroundColor]="languageTone(repository.language)"
+              ></span>
+              {{ repository.language }}
+            </span>
+            <span>{{ updatedLabel(repository) }}</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="surface-card activity-card" *ngIf="activityFeed.length">
+        <h3>Recent Activity</h3>
+
+        <article class="activity-item" *ngFor="let activity of activityFeed">
+          <span class="activity-item__dot" [ngClass]="activity.tone"></span>
+          <div>
+            <strong>{{ activity.detail }}</strong>
+            <p>{{ activity.time }}</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <ng-template #noRepositories>
+    <div class="empty-state">
+      <h3>Sin repositorios asignados</h3>
+      <p class="empty-copy">Este usuario no tiene repositorios asociados en la fuente actual.</p>
+    </div>
+  </ng-template>
+</ng-container>
+
+<ng-template #emptyDetail>
+  <div class="empty-state">
+    <h3>Selecciona un usuario</h3>
+    <p class="empty-copy">El detalle aparecera aqui sin cambiar la URL actual.</p>
+  </div>
+</ng-template>

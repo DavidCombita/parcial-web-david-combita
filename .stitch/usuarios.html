@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#271901",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-secondary-fixed": "#001a42",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#2170e4",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "secondary": "#0058be",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "primary-fixed": "#dae2fd",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#98805d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1120px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "mono": ["ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "h1": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .user-card-hover:hover {
+            box-shadow: 0px 4px 12px rgba(15, 23, 42, 0.05);
+            border-color: #CBD5E1;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center max-w-[1120px] mx-auto w-full px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-slate-900 dark:text-slate-50 tracking-tight font-h2">GitExplorer</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-900 dark:text-slate-50 font-semibold border-b-2 border-slate-900 dark:border-slate-50 pb-4 mt-4 font-body-sm" href="#">Users</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 pb-4 mt-4 transition-all duration-200 font-body-sm" href="#">Trending</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 pb-4 mt-4 transition-all duration-200 font-body-sm" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded text-body-sm focus:outline-none focus:ring-1 focus:ring-primary w-64" placeholder="Search profiles..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95">settings</button>
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="Close-up portrait of a professional male developer with a friendly expression in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIr2HCfgqqTtGL40mnkhnueMEd6vEtPdRzCA_lmeIN507UmD1rs0Tw8b7N5-f6ovdiuOOQejcnBRIBbKwUOroppzVCs7Uavp8BonHBkUgs5ne3LCN45e-GsVAqT1uJ_J2IAO8bjpkA64r_Mc1BCXTg99emohcMAakWNqWp8_HkMAj_TRKLAD_PnHAXo-3bUy8jn5sW10krHNwWTNoGyYdS82M7DyihYMP-CHkPhG5xzultbv3a9tDPDDtMI3Ry73_xPlAOsIYembk"/>
+</div>
+</div>
+</header>
+<main class="max-w-[1120px] mx-auto px-6 py-12">
+<!-- Hero Section -->
+<div class="mb-12">
+<h1 class="font-h1 text-h1 text-primary mb-2">Explore Developers</h1>
+<p class="font-body-lg text-on-surface-variant">Discover top talent and trending contributors across the global GitHub ecosystem.</p>
+</div>
+<!-- Filters & Search Mobile -->
+<div class="md:hidden mb-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md shadow-sm focus:ring-1 focus:ring-primary" placeholder="Search users by name or skill..." type="text"/>
+</div>
+</div>
+<!-- User Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- User Card 1 -->
+<div class="bg-white border border-slate-200 p-6 rounded transition-all duration-200 user-card-hover flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<img alt="Alex Rivera" class="w-16 h-16 rounded-lg object-cover bg-surface-container" data-alt="Professional headshot of a female software engineer with a soft natural background and clean studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2BTapLJgeCIG6zT61aBfP0f2Zry2ZMzrrCWJ833sorCh1hUV4sz3to8wZUAMAJGrA7Yny76UraNLOvfGGXydYvLoQGhtvld_-YWJHb5TAHa5DnS598dHBj428yS1jCGxZViLbATO1owOt69m_qFhT9SDlA4_F1DmP4ny4n71tUbctdUIxgSwRQ73an1RCUQp1KA2WS1S5nQJpWS1-Ymzu-k7nP01W0avVpeeH-UAbZKP_pSpx5THHs7zy7UWJVOL9QQEgGmNAXuo"/>
+<div class="flex gap-2">
+<div class="bg-surface-container-low px-2 py-1 rounded">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">84 Repos</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<h2 class="font-h2 text-h2 text-slate-900 mb-1">Alex Rivera</h2>
+<p class="font-mono text-body-sm text-secondary mb-3">@arivera_dev</p>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Full-stack architect focusing on distributed systems and reactive UI patterns. Open source maintainer.</p>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">TypeScript</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Rust</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Go</span>
+</div>
+<button class="mt-auto w-full bg-slate-900 text-white font-semibold py-2.5 rounded hover:bg-slate-800 transition-colors active:scale-[0.98]">
+                    View Profile
+                </button>
+</div>
+<!-- User Card 2 -->
+<div class="bg-white border border-slate-200 p-6 rounded transition-all duration-200 user-card-hover flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<img alt="Marcus Chen" class="w-16 h-16 rounded-lg object-cover bg-surface-container" data-alt="Close-up of a smiling male creative technologist with minimalist background and soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdIuk97bjDeBFI7wSZt9lT_15jYp23RrJ5LXDxtGRB-Vdcflk7IdBQNGXxySaw3LAMgO_f0lVwmRUf0wfWTrYa4VUFLZojJ6YuIc2-sfaEee63XWQ9neO8Nx0HE80GRSFp7kQZFrRqwHD2OY9k_AUbBaj1W6-XVtqieqMYCMYN9IIDIGJQxPD14fE2dPb-6LeJOvz-fQn5aBWaMX2OzgF-QXMf2yRrR_seIw3n3Mb_842d2JVh8oKcREh2aeXR_H1O4M0LBkXf5r4"/>
+<div class="flex gap-2">
+<div class="bg-surface-container-low px-2 py-1 rounded">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">12.4k Stars</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<h2 class="font-h2 text-h2 text-slate-900 mb-1">Marcus Chen</h2>
+<p class="font-mono text-body-sm text-secondary mb-3">@mchen_codes</p>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Specializing in ML/AI integration and high-performance Python backends. Author of 'FastGraph'.</p>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Python</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">PyTorch</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">C++</span>
+</div>
+<button class="mt-auto w-full bg-slate-900 text-white font-semibold py-2.5 rounded hover:bg-slate-800 transition-colors active:scale-[0.98]">
+                    View Profile
+                </button>
+</div>
+<!-- User Card 3 -->
+<div class="bg-white border border-slate-200 p-6 rounded transition-all duration-200 user-card-hover flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<img alt="Sarah Jenkins" class="w-16 h-16 rounded-lg object-cover bg-surface-container" data-alt="Professional portrait of a female UI/UX developer in a bright creative studio with soft depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHPJmSvttohKwjx1PVrn7OaEX36JqKRhnHJvxHmz6Wen_8VtrpsR6KAEiY1ktp5pwsQHb24Po56h0yLlzVF2BEj6bRpSmDvI4toXM3YmTA1An_VtaQV_FOFMXbzUQlMqlSEE44f1wUu3YuOJ9h_EkfMt9vrGIS6FGjlqBLwqKlWTRlWUPCMAQgTcBnKzjD8MWNwXnAec5KxiT628y5ycAgwZ8_rcxB6i5ecKiUNMxeyZUe6b-o9WlgDVzRmk6BcWrQX4rLUgYcEnM"/>
+<div class="flex gap-2">
+<div class="bg-surface-container-low px-2 py-1 rounded">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">New Talent</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<h2 class="font-h2 text-h2 text-slate-900 mb-1">Sarah Jenkins</h2>
+<p class="font-mono text-body-sm text-secondary mb-3">@sarah_j_design</p>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Creative developer focused on CSS animations and accessible web components. Passionate about SVG.</p>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">JavaScript</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">CSS3</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Figma</span>
+</div>
+<button class="mt-auto w-full bg-slate-900 text-white font-semibold py-2.5 rounded hover:bg-slate-800 transition-colors active:scale-[0.98]">
+                    View Profile
+                </button>
+</div>
+<!-- User Card 4 -->
+<div class="bg-white border border-slate-200 p-6 rounded transition-all duration-200 user-card-hover flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<img alt="David Kim" class="w-16 h-16 rounded-lg object-cover bg-surface-container" data-alt="Candid portrait of a male backend engineer working on a laptop with soft window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKDXC821Wzxx4PTSnK9O3qPa8ydATcw61KS9ax-4Pe3F_Ed5QLl4_deRgKLbmC3-z7mVpepEt-4Lx5teWvK-deRUtnLRedSiVBC9WJgXCQOtlTVibDLP-o2K37Qb6uDAzvUi9TLbFOspF56vJQqHD6HWkLHS3U169OYWTilAB6Px7jWJ43eV9x__ccMqYnRJ-us2Il8gycM2c73VlJ2U7KpyNc6nTHCBLUQXxBP3M3fJXaxS2jA7kXnV1Fzcoei8Q3cKkDx5aTClw"/>
+<div class="flex gap-2">
+<div class="bg-surface-container-low px-2 py-1 rounded">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Contributor</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<h2 class="font-h2 text-h2 text-slate-900 mb-1">David Kim</h2>
+<p class="font-mono text-body-sm text-secondary mb-3">@dkim_ops</p>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">DevOps engineer building scalable CI/CD pipelines and Kubernetes operators. Cloud native enthusiast.</p>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Terraform</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Docker</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Bash</span>
+</div>
+<button class="mt-auto w-full bg-slate-900 text-white font-semibold py-2.5 rounded hover:bg-slate-800 transition-colors active:scale-[0.98]">
+                    View Profile
+                </button>
+</div>
+<!-- User Card 5 -->
+<div class="bg-white border border-slate-200 p-6 rounded transition-all duration-200 user-card-hover flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<img alt="Elena Belova" class="w-16 h-16 rounded-lg object-cover bg-surface-container" data-alt="High-quality portrait of a female data scientist with smart glasses in a high-tech laboratory environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3hlqpflxeNou83wqshq4G6O2s2tUeDIyJqvTzDz8_D4zmEfEA-YG84DeNjTMHYHVH1uA5cRHlpNq1IbQKcKLE6VyIIzHdR4IYNYjkMG710kl91QZsAD0WJb4UQWATYmyc57Xs2kaJkdKuULuWjw2lNnvWHYaUjjmX-Mfo0eiubpcMvbr-AoIP8UD8jmIJZb00ULMh5mEICX1Rp8KNZ246UHBc_Shz7rd_ZJvcXJCGTs0qq8C0aVEk0A_RoMLXi62y1c7a8lXv5NQ"/>
+<div class="flex gap-2">
+<div class="bg-surface-container-low px-2 py-1 rounded">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Expert</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<h2 class="font-h2 text-h2 text-slate-900 mb-1">Elena Belova</h2>
+<p class="font-mono text-body-sm text-secondary mb-3">@belova_stats</p>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Research scientist focused on natural language processing and transformer architectures.</p>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Python</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">R</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">SQL</span>
+</div>
+<button class="mt-auto w-full bg-slate-900 text-white font-semibold py-2.5 rounded hover:bg-slate-800 transition-colors active:scale-[0.98]">
+                    View Profile
+                </button>
+</div>
+<!-- User Card 6 -->
+<div class="bg-white border border-slate-200 p-6 rounded transition-all duration-200 user-card-hover flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<img alt="Jordan Smith" class="w-16 h-16 rounded-lg object-cover bg-surface-container" data-alt="Modern portrait of a young male software developer with a minimalist aesthetic and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHDnS4zR9HeJQABL911ez8AXyl5wYtIo114-U4l0SrOU0dc2KYy45fFYT5RTrUgfSgWk7hnysuMa2TX0AgvukrdCNDNK81tTHZqSx9CDFLxYYeeUqQuWdBM09Ren7DiUok8y6jFgr0dmWdvYl7lpwtUC4nAePKfVtK_lj2wizzAB7ZpybCvc0kizgEU4bKaSytoKeArVSDNK6443h4rgxn-Vai6ucXTfyxZJ6bLpMVFZwU_N6h2szzM_QAFsI2DiI4hWPwY6uV4Pg"/>
+<div class="flex gap-2">
+<div class="bg-surface-container-low px-2 py-1 rounded">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">52 Repos</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<h2 class="font-h2 text-h2 text-slate-900 mb-1">Jordan Smith</h2>
+<p class="font-mono text-body-sm text-secondary mb-3">@jsmith_swift</p>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">iOS developer building beautiful and fluid mobile experiences with SwiftUI and Combine.</p>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Swift</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Objective-C</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Combine</span>
+</div>
+<button class="mt-auto w-full bg-slate-900 text-white font-semibold py-2.5 rounded hover:bg-slate-800 transition-colors active:scale-[0.98]">
+                    View Profile
+                </button>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-12 flex justify-center">
+<button class="flex items-center gap-2 px-8 py-3 bg-white border border-slate-200 text-slate-900 font-semibold rounded hover:bg-slate-50 transition-all active:scale-95">
+<span>Load More Users</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 mt-12">
+<div class="max-w-[1120px] mx-auto w-full py-12 px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-slate-900 dark:text-slate-50 font-bold font-label-caps">GitExplorer</span>
+<p class="text-slate-600 dark:text-slate-400 font-['Inter'] text-xs uppercase tracking-wider">© 2024 GitExplorer Corp. Data sourced from GitHub API.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 underline font-['Inter'] text-xs uppercase tracking-wider transition-opacity opacity-100 hover:opacity-80" href="#">API Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 underline font-['Inter'] text-xs uppercase tracking-wider transition-opacity opacity-100 hover:opacity-80" href="#">Privacy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 underline font-['Inter'] text-xs uppercase tracking-wider transition-opacity opacity-100 hover:opacity-80" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,40 @@
+.users-page__summary {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+}
+
+.users-page__actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.users-page__detail {
+  display: grid;
+  gap: 20px;
+}
+
+.users-page__detail-head {
+  display: grid;
+  gap: 10px;
+}
+
+.users-page__detail-head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.users-page__back {
+  justify-self: flex-start;
+}
+
+@media (max-width: 900px) {
+  .users-page__summary {
+    gap: 10px;
+  }
+}

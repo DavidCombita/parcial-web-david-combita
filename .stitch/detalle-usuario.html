@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#271901",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-secondary-fixed": "#001a42",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#2170e4",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceef0",
+                        "primary-container": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "secondary": "#0058be",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "primary-fixed": "#dae2fd",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#98805d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1120px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "mono": ["ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "h1": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9fb;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background antialiased">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center max-w-[1120px] mx-auto w-full px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-slate-900 dark:text-slate-50 tracking-tight">GitExplorer</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 pb-4 mt-4 transition-all duration-200" href="#">Users</a>
+<a class="text-slate-900 dark:text-slate-50 font-semibold border-b-2 border-slate-900 dark:border-slate-50 pb-4 mt-4 transition-all duration-200" href="#">Trending</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 pb-4 mt-4 transition-all duration-200" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search GitHub..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User avatar" data-alt="Close-up portrait of a professional male developer with soft studio lighting and neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm6HV6KfpOkodxjaHeHOMRn5yEDS1LBEdGZl9e22FoJW2Y8d7kfrZ2X3XRZOjstFTdj9MnYZtwPh52KXWpK0tuwObOjMMjfLRM27X3KricUJPbS-9yXqasZfBqeOQ0GvjwEMka9apdDYg7ctoIOpovLrVFL7at2GEWIZD_WO2iTED6PZYewLxONNbwlp5ZjZ6MvkYu6MtQghOCK4KByabnbPjQo6bt1sg52UQTYTiOigxrn3ya-9bINOjPd2svmJSol_lv8Y3YG1Y"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1120px] mx-auto px-6 py-8">
+<!-- Back Navigation -->
+<div class="mb-8">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant text-slate-900 font-body-sm rounded hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+                Back to List
+            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Sidebar: User Profile -->
+<aside class="md:col-span-4 flex flex-col gap-6">
+<div class="bg-white border border-outline-variant p-6 rounded-xl shadow-sm">
+<div class="relative w-full aspect-square mb-6 rounded-xl overflow-hidden border border-outline-variant">
+<img alt="Profile avatar" class="w-full h-full object-cover" data-alt="Headshot of a confident young engineer in a professional studio setting with clean bright lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPNfCVJngmbUgFTC0vjPB7NMirMURexEZ9An56egLp815eIjr24VyAz2ktuvcyD_TWoSMeDIFFvKwlqcBdU-KRctCuR02mKzDMXgtuU1DfvpIY8HWZCE6mQFqodsi29SYNIjpu8nEKMKrWsAsJbb-MipoNAxzUaB5vVTzrJNMS1O9TMjOzb_RHoxfc89RSHxz8hPOZD4y-93iDwsBseH3MOAXuB_M4tMguZrW4kXd4UdGY9o5_EWXu9NQ-ymJ4ECrqHQ8brxf363g"/>
+</div>
+<div class="space-y-1">
+<h1 class="font-h1 text-on-surface">Marcus Thorne</h1>
+<p class="font-body-lg text-on-surface-variant">@mthorne_dev</p>
+</div>
+<p class="mt-4 font-body-md text-on-surface leading-relaxed">
+                        Full-stack systems architect specializing in distributed databases and cloud-native infrastructure. Building the future of open-source tooling.
+                    </p>
+<div class="mt-6 flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low text-on-surface-variant rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-caps uppercase">San Francisco, CA</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low text-on-surface-variant rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-[16px]">link</span>
+<a class="font-label-caps uppercase hover:text-primary underline decoration-outline-variant" href="#">mthorne.io</a>
+</div>
+</div>
+</div>
+<!-- Bento Stats Card -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white border border-outline-variant p-4 rounded-xl flex flex-col items-center justify-center text-center">
+<span class="font-h2 text-primary">1.2k</span>
+<span class="font-label-caps text-on-surface-variant uppercase mt-1">Followers</span>
+</div>
+<div class="bg-white border border-outline-variant p-4 rounded-xl flex flex-col items-center justify-center text-center">
+<span class="font-h2 text-primary">843</span>
+<span class="font-label-caps text-on-surface-variant uppercase mt-1">Following</span>
+</div>
+<div class="bg-white border border-outline-variant p-4 rounded-xl flex flex-col items-center justify-center text-center col-span-2">
+<span class="font-h2 text-primary">156</span>
+<span class="font-label-caps text-on-surface-variant uppercase mt-1">Public Repositories</span>
+</div>
+</div>
+<!-- Organizational Affiliations -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl">
+<h3 class="font-label-caps text-on-surface-variant uppercase mb-4">Organizations</h3>
+<div class="flex gap-3">
+<div class="w-10 h-10 bg-slate-900 rounded-lg flex items-center justify-center text-white font-bold">G</div>
+<div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">M</div>
+<div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center text-white font-bold">V</div>
+</div>
+</div>
+</aside>
+<!-- Main Content: Repos & Activity -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<!-- Tab Headers -->
+<div class="flex border-b border-outline-variant mb-2">
+<button class="px-6 py-3 font-label-caps uppercase text-primary border-b-2 border-primary">Recent Repositories</button>
+<button class="px-6 py-3 font-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors">Contributions</button>
+<button class="px-6 py-3 font-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors">Stars</button>
+</div>
+<!-- Repository List -->
+<div class="space-y-4">
+<!-- Repo Card 1 -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl hover:shadow-md transition-all duration-200 group">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-h2 text-primary group-hover:text-secondary transition-colors cursor-pointer">quantum-compute-sdk</h2>
+<div class="flex gap-4 items-center">
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span>2.4k</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px]">fork_right</span>
+<span>312</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant mb-4">A high-performance SDK for simulating quantum circuits on distributed clusters using Rust and WebAssembly.</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-orange-600"></span>
+<span class="font-body-sm text-on-surface">Rust</span>
+</div>
+<span class="font-body-sm text-outline">Updated 2 days ago</span>
+</div>
+</div>
+<!-- Repo Card 2 -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl hover:shadow-md transition-all duration-200 group">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-h2 text-primary group-hover:text-secondary transition-colors cursor-pointer">distributed-kv-store</h2>
+<div class="flex gap-4 items-center">
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span>892</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px]">fork_right</span>
+<span>104</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant mb-4">Linearizable key-value store with Raft consensus implementation for ultra-low latency requirements.</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-blue-600"></span>
+<span class="font-body-sm text-on-surface">Go</span>
+</div>
+<span class="font-body-sm text-outline">Updated 1 week ago</span>
+</div>
+</div>
+<!-- Repo Card 3 -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl hover:shadow-md transition-all duration-200 group">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-h2 text-primary group-hover:text-secondary transition-colors cursor-pointer">react-vis-engine</h2>
+<div class="flex gap-4 items-center">
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span>4.1k</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px]">fork_right</span>
+<span>650</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant mb-4">Next-generation visualization library for massive datasets using GPU acceleration and React integration.</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+<span class="font-body-sm text-on-surface">TypeScript</span>
+</div>
+<span class="font-body-sm text-outline">Updated 3 weeks ago</span>
+</div>
+</div>
+<button class="w-full py-4 bg-surface-container-low border border-outline-variant rounded-xl font-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all">
+                        View all repositories
+                    </button>
+</div>
+<!-- Activity Feed (Alternative View) -->
+<div class="mt-8 bg-white border border-outline-variant p-6 rounded-xl">
+<h3 class="font-h2 text-on-surface mb-6">Recent Activity</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">commit</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface">Pushed 4 commits to <span class="font-bold">mthorne/nebula-framework</span></p>
+<span class="font-body-sm text-outline">2 hours ago</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-700 text-sm">add_circle</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface">Created a pull request in <span class="font-bold">open-source/flux-core</span></p>
+<span class="font-body-sm text-outline">5 hours ago</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface">Starred <span class="font-bold">microsoft/type-chat</span></p>
+<span class="font-body-sm text-outline">Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 full-width mt-16">
+<div class="max-w-[1120px] mx-auto w-full py-12 px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-slate-900 dark:text-slate-50 font-bold">GitExplorer</span>
+<p class="font-['Inter'] text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400 text-center md:text-left">
+                    © 2024 GitExplorer Corp. Data sourced from GitHub API.
+                </p>
+</div>
+<nav class="flex gap-8">
+<a class="font-['Inter'] text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 underline opacity-100 hover:opacity-80 transition-all" href="#">API Policy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 underline opacity-100 hover:opacity-80 transition-all" href="#">Privacy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 underline opacity-100 hover:opacity-80 transition-all" href="#">Support</a>
+</nav>
+</div>
+</footer>
+</body></html>

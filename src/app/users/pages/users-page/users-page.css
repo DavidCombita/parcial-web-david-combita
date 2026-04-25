@@ -7,6 +7,11 @@
   justify-content: flex-start;
 }
 
+.users-page__list {
+  display: block;
+  margin-top: 22px;
+}
+
 .users-page__actions {
   margin-top: 24px;
   display: flex;

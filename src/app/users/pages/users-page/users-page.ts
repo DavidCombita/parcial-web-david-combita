@@ -1,6 +1,12 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { combineLatest } from 'rxjs';
 import { Repositorio } from '../../../repositories/models/repositorio';
 import { RepositoryService } from '../../../repositories/services/repository-service';
 import { Usuario } from '../../models/usuario';
@@ -15,6 +21,7 @@ import { UserService } from '../../services/user-service';
 })
 export class UsersPage implements OnInit {
   private readonly pageSize = 6;
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly userService = inject(UserService);
   private readonly repositoryService = inject(RepositoryService);
@@ -60,33 +67,54 @@ export class UsersPage implements OnInit {
   }
 
   ngOnInit(): void {
-    combineLatest([this.userService.getUsers(), this.repositoryService.getRepositories()])
+    this.userService
+      .getUsers()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ([users, repositories]) => {
+        next: (users) => {
           this.users = users;
-          this.repositories = repositories;
-          this.userLanguagesById = this.buildLanguageMap(users, repositories);
           this.isLoading = false;
+          this.userLanguagesById = this.buildLanguageMap(this.users, this.repositories);
+          this.cdr.markForCheck();
         },
         error: () => {
           this.errorMessage =
             'No fue posible cargar la informacion de usuarios. Intenta nuevamente.';
           this.isLoading = false;
+          this.cdr.markForCheck();
+        },
+      });
+
+    this.repositoryService
+      .getRepositories()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (repositories) => {
+          this.repositories = repositories;
+          this.userLanguagesById = this.buildLanguageMap(this.users, repositories);
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.repositories = [];
+          this.userLanguagesById = this.buildLanguageMap(this.users, []);
+          this.cdr.markForCheck();
         },
       });
   }
 
   onSelectUser(user: Usuario): void {
     this.selectedUser = user;
+    this.cdr.markForCheck();
   }
 
   closeDetail(): void {
     this.selectedUser = null;
+    this.cdr.markForCheck();
   }
 
   loadMoreUsers(): void {
     this.visibleCount += this.pageSize;
+    this.cdr.markForCheck();
   }
 
   private buildLanguageMap(

@@ -17,6 +17,7 @@
       </section>
 
       <app-user-list
+        class="users-page__list"
         [users]="visibleUsers"
         [languagesByUserId]="userLanguagesById"
         (userSelected)="onSelectUser($event)"
